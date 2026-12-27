@@ -5,3 +5,13 @@ __pycache__/
 .ruff_cache/
 .DS_Store
 outputs/
+
+# Credentials
+.env
+.env.*
+.modal.toml
+.netrc
+*.pem
+*.key
+*credentials*.json
+*secret*

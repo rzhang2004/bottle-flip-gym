@@ -1,6 +1,6 @@
 # Bottle Flip Gym
 - This project is inspired by https://pof-snoeijer.tnw.utwente.nl/Papers/2018/BottleFlip_AJP2018.pdf
-- In the above paper, Dekker et. al predict an optimal range of percentage of volume filled for a water bottle to produce great conditions for flipping and landing said bottle.
+- In the above paper, Dekker et al. predict an optimal range of percentage of volume filled for a water bottle to produce great conditions for flipping and landing said bottle.
 - This repository is a result of me learning about RL (reinforcement learning) while having access to a Claude Pro subscription.
 - It is entirely possible that Opus 5.6's safeguards against malicious AI research hindered this experiment, but I highly doubt it.
 

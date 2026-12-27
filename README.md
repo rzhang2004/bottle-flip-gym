@@ -58,6 +58,12 @@ uv run --group train --group cloud python training/train_on_modal.py choose outp
 uv run --group train python analysis/arm_curve.py
 ```
 
+The trained policies are in `results/policies/`: `arm_all_fills.pt` is the arm trained on every fill, and `agent1.pt` to `agent5.pt` are the agents that went on to choose 35%. To film one in the coarse water it trained in:
+
+```bash
+uv run --group train python scripts/film_arm.py results/policies/arm_all_fills.pt --water particles --fill 0.35
+```
+
 Robot arm at one fill (about 2 hours of training):
 
 ```bash

@@ -1,0 +1,119 @@
+{
+ "noise": 1.0,
+ "curve": [
+  {
+   "water": "particles",
+   "fill": 0.05,
+   "successes": 20,
+   "throws": 100
+  },
+  {
+   "water": "particles",
+   "fill": 0.1,
+   "successes": 0,
+   "throws": 100
+  },
+  {
+   "water": "particles",
+   "fill": 0.15,
+   "successes": 5,
+   "throws": 100
+  },
+  {
+   "water": "particles",
+   "fill": 0.2,
+   "successes": 7,
+   "throws": 100
+  },
+  {
+   "water": "particles",
+   "fill": 0.25,
+   "successes": 49,
+   "throws": 100
+  },
+  {
+   "water": "particles",
+   "fill": 0.3,
+   "successes": 56,
+   "throws": 100
+  },
+  {
+   "water": "particles",
+   "fill": 0.35,
+   "successes": 54,
+   "throws": 100
+  },
+  {
+   "water": "particles",
+   "fill": 0.4,
+   "successes": 41,
+   "throws": 100
+  },
+  {
+   "water": "particles",
+   "fill": 0.45,
+   "successes": 41,
+   "throws": 100
+  },
+  {
+   "water": "particles",
+   "fill": 0.5,
+   "successes": 27,
+   "throws": 100
+  },
+  {
+   "water": "particles",
+   "fill": 0.55,
+   "successes": 21,
+   "throws": 100
+  },
+  {
+   "water": "particles",
+   "fill": 0.6,
+   "successes": 22,
+   "throws": 100
+  },
+  {
+   "water": "particles",
+   "fill": 0.65,
+   "successes": 25,
+   "throws": 100
+  },
+  {
+   "water": "particles",
+   "fill": 0.7,
+   "successes": 30,
+   "throws": 100
+  },
+  {
+   "water": "particles",
+   "fill": 0.75,
+   "successes": 20,
+   "throws": 100
+  },
+  {
+   "water": "particles",
+   "fill": 0.8,
+   "successes": 27,
+   "throws": 100
+  },
+  {
+   "water": "particles",
+   "fill": 0.85,
+   "successes": 17,
+   "throws": 100
+  },
+  {
+   "water": "particles",
+   "fill": 0.9,
+   "successes": 17,
+   "throws": 100
+  },
+  {
+   "water": "particles",
+   "fill": 0.95,
+   "successes": 16,
+   "throws": 100
+  }
+ ]
+}

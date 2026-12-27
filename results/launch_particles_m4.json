@@ -1,0 +1,271 @@
+{
+ "noise": 1.0,
+ "curve": [
+  {
+   "water": "particles",
+   "fill": 0.05,
+   "successes": 88,
+   "throws": 500,
+   "direct_landings": 88,
+   "throw": {
+    "velocity_x": 0.6283000000000001,
+    "velocity_z": 0.9360750000000001,
+    "spin": 16.447274999999998,
+    "tilt": 1.4005141509886956,
+    "height": 0.201452
+   }
+  },
+  {
+   "water": "particles",
+   "fill": 0.1,
+   "successes": 75,
+   "throws": 500,
+   "direct_landings": 75,
+   "throw": {
+    "velocity_x": 1.1928,
+    "velocity_z": 1.0978750000000002,
+    "spin": 14.985675,
+    "tilt": 1.2678839631357688,
+    "height": 0.257765
+   }
+  },
+  {
+   "water": "particles",
+   "fill": 0.15,
+   "successes": 144,
+   "throws": 500,
+   "direct_landings": 144,
+   "throw": {
+    "velocity_x": 0.4949,
+    "velocity_z": 1.1719,
+    "spin": 18.428275,
+    "tilt": -0.3784951559136813,
+    "height": 0.330788
+   }
+  },
+  {
+   "water": "particles",
+   "fill": 0.2,
+   "successes": 215,
+   "throws": 500,
+   "direct_landings": 215,
+   "throw": {
+    "velocity_x": 0.71739,
+    "velocity_z": 0.20565,
+    "spin": 23.287325000000003,
+    "tilt": 0.6081141629645592,
+    "height": 0.40212800000000004
+   }
+  },
+  {
+   "water": "particles",
+   "fill": 0.25,
+   "successes": 334,
+   "throws": 500,
+   "direct_landings": 334,
+   "throw": {
+    "velocity_x": 0.76064,
+    "velocity_z": 0.2358750000000001,
+    "spin": 30.56435,
+    "tilt": 0.10691625198329457,
+    "height": 0.6983300000000001
+   }
+  },
+  {
+   "water": "particles",
+   "fill": 0.3,
+   "successes": 412,
+   "throws": 500,
+   "direct_landings": 412,
+   "throw": {
+    "velocity_x": 0.6651199999999999,
+    "velocity_z": 1.43175,
+    "spin": 29.712975,
+    "tilt": 0.2721208286631309,
+    "height": 0.7228910000000002
+   }
+  },
+  {
+   "water": "particles",
+   "fill": 0.35,
+   "successes": 356,
+   "throws": 500,
+   "direct_landings": 356,
+   "throw": {
+    "velocity_x": 0.81676,
+    "velocity_z": 1.593725,
+    "spin": 33.892325,
+    "tilt": 1.498908832899128,
+    "height": 0.24626900000000002
+   }
+  },
+  {
+   "water": "particles",
+   "fill": 0.4,
+   "successes": 264,
+   "throws": 500,
+   "direct_landings": 264,
+   "throw": {
+    "velocity_x": 0.57192,
+    "velocity_z": 3.4105499999999997,
+    "spin": 26.332675,
+    "tilt": 0.2842434493151704,
+    "height": 0.48369200000000007
+   }
+  },
+  {
+   "water": "particles",
+   "fill": 0.45,
+   "successes": 252,
+   "throws": 500,
+   "direct_landings": 252,
+   "throw": {
+    "velocity_x": 0.79283,
+    "velocity_z": 1.4971,
+    "spin": 30.66865,
+    "tilt": 1.2471141087047233,
+    "height": 0.676496
+   }
+  },
+  {
+   "water": "particles",
+   "fill": 0.5,
+   "successes": 255,
+   "throws": 500,
+   "direct_landings": 255,
+   "throw": {
+    "velocity_x": 0.79283,
+    "velocity_z": 1.4971,
+    "spin": 30.66865,
+    "tilt": 1.2471141087047233,
+    "height": 0.676496
+   }
+  },
+  {
+   "water": "particles",
+   "fill": 0.55,
+   "successes": 114,
+   "throws": 500,
+   "direct_landings": 114,
+   "throw": {
+    "velocity_x": 0.31081000000000003,
+    "velocity_z": 1.9650750000000001,
+    "spin": 36.395875000000004,
+    "tilt": 0.23197127455025335,
+    "height": 0.36280100000000004
+   }
+  },
+  {
+   "water": "particles",
+   "fill": 0.6,
+   "successes": 195,
+   "throws": 500,
+   "direct_landings": 195,
+   "throw": {
+    "velocity_x": 0.62798,
+    "velocity_z": 1.5747749999999998,
+    "spin": 29.999975000000003,
+    "tilt": 1.5707963267948966,
+    "height": 0.29503700000000005
+   }
+  },
+  {
+   "water": "particles",
+   "fill": 0.65,
+   "successes": 135,
+   "throws": 500,
+   "direct_landings": 135,
+   "throw": {
+    "velocity_x": 0.41080000000000005,
+    "velocity_z": 0.6202750000000001,
+    "spin": 36.91475,
+    "tilt": 1.117252449377772,
+    "height": 0.474461
+   }
+  },
+  {
+   "water": "particles",
+   "fill": 0.7,
+   "successes": 205,
+   "throws": 500,
+   "direct_landings": 205,
+   "throw": {
+    "velocity_x": 0.7137899999999999,
+    "velocity_z": 1.19,
+    "spin": 31.321225000000002,
+    "tilt": 1.3868128800282276,
+    "height": 0.298586
+   }
+  },
+  {
+   "water": "particles",
+   "fill": 0.75,
+   "successes": 89,
+   "throws": 500,
+   "direct_landings": 89,
+   "throw": {
+    "velocity_x": 0.46999,
+    "velocity_z": 0.03634999999999999,
+    "spin": 31.43305,
+    "tilt": 0.3494157889138907,
+    "height": 0.7289000000000001
+   }
+  },
+  {
+   "water": "particles",
+   "fill": 0.8,
+   "successes": 177,
+   "throws": 500,
+   "direct_landings": 177,
+   "throw": {
+    "velocity_x": 0.69413,
+    "velocity_z": 0.4141500000000001,
+    "spin": 29.1878,
+    "tilt": 1.1699369581784729,
+    "height": 0.40830500000000003
+   }
+  },
+  {
+   "water": "particles",
+   "fill": 0.85,
+   "successes": 63,
+   "throws": 500,
+   "direct_landings": 63,
+   "throw": {
+    "velocity_x": 0.92969,
+    "velocity_z": 0.10270000000000001,
+    "spin": 23.749675,
+    "tilt": 0.16487863644202627,
+    "height": 0.712367
+   }
+  },
+  {
+   "water": "particles",
+   "fill": 0.9,
+   "successes": 22,
+   "throws": 500,
+   "direct_landings": 22,
+   "throw": {
+    "velocity_x": 0.14885000000000004,
+    "velocity_z": 0.21155000000000007,
+    "spin": 21.42445,
+    "tilt": 0.3617622480424987,
+    "height": 0.606863
+   }
+  },
+  {
+   "water": "particles",
+   "fill": 0.95,
+   "successes": 62,
+   "throws": 500,
+   "direct_landings": 62,
+   "throw": {
+    "velocity_x": 0.7047300000000001,
+    "velocity_z": 0.11432500000000012,
+    "spin": 23.981900000000003,
+    "tilt": 1.1972688142647039,
+    "height": 0.353372
+   }
+  }
+ ]
+}

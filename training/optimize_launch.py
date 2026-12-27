@@ -151,7 +151,7 @@ def main():
     parser.add_argument("--refine-rounds", type=int, default=2)
     parser.add_argument("--seed", type=int, default=0, help="for the final measurement")
     parser.add_argument("--warm-start", type=Path, nargs="+", help="earlier results")
-    parser.add_argument("--output", type=Path, default=Path("results/launch_slices.json"))
+    parser.add_argument("--output", type=Path, default=Path("outputs/launch_slices.json"))
     args = parser.parse_args()
     fills = args.fills if args.fills is not None else list(range(len(FILLS)))
     start = time.time()

@@ -8,7 +8,6 @@
 Results go to outputs/check_curve.jsonl, and a repeated run carries on from there.
 """
 
-import json
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -16,6 +15,7 @@ import numpy as np
 from search_throws import Runner, rounded, seed_for
 
 from bottle_flip_gym.envs.launch import FILLS, encode_throw
+from bottle_flip_gym.results import load
 from bottle_flip_gym.simulator import Throw
 
 FLIPS = 60
@@ -23,8 +23,8 @@ SPACING_FILLS, SWAP_FILLS, SWAP_FROM = (3, 5, 7, 9), (3, 4, 5, 6, 7, 8, 9), (5, 
 
 
 def main():
-    curve = json.loads(Path("results/launch_particles_m4.json").read_text())["curve"]
-    throws = [rounded(encode_throw(Throw(**p["throw"]))) for p in curve]
+    curve = load(experiment="launch", water="particles", spacing=0.005, noise=1.0)
+    throws = [rounded(encode_throw(Throw(**p["details"]["throw"]))) for p in curve]
     with Pool(3) as pool:
         runner = Runner(pool, Path("outputs/check_curve.jsonl"), "particles", 1.0)
 

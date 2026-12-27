@@ -4,33 +4,36 @@ uv run --group train python analysis/arm_curve.py
 """
 
 import argparse
-import json
 from pathlib import Path
 
 import numpy as np
 from launch_curve import GRID, INK, MUTED, SURFACE, THEORY, differ, plt, rate, wilson_interval
 
+from bottle_flip_gym.results import TRAINING, load, read
+
 BLUE, ORANGE = "#257de0", "#f47230"
-CURVES = (  # (file, label, color)
-    ("results/arm_all_fills_coarse.json", "Coarse water, used for training (7 mm)", BLUE),
-    ("results/arm_all_fills_fine.json", "Finer water, used as a check (5 mm)", ORANGE),
+CURVES = (  # (particle spacing, label, color)
+    (0.007, "Coarse water, used for training (7 mm)", BLUE),
+    (0.005, "Finer water, used as a check (5 mm)", ORANGE),
 )
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--choices", type=Path, default=Path("results/arm_choices.json"))
-    parser.add_argument("--output", type=Path, default=Path("results/arm_all_fills.png"))
+    parser.add_argument("--output", type=Path, default=Path("outputs/arm_all_fills.png"))
     args = parser.parse_args()
-    chances = np.array(json.loads(args.choices.read_text())[-1]["chances"])
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    choices = [row for row in read(TRAINING) if row["run"] == "arm_choices"]
+    last = max(row["round"] for row in choices)
+    chances = np.array([row["chances"] for row in choices if row["round"] == last])
 
     plt.rcParams.update({"font.family": ["Helvetica Neue", "Arial", "sans-serif"], "font.size": 11})
     fig, (top, bottom) = plt.subplots(
         2, 1, figsize=(8, 6.6), dpi=160, facecolor=SURFACE, sharex=True, height_ratios=(3, 1.3)
     )
     highest = 0
-    for path, label, color in CURVES:
-        points = json.loads(Path(path).read_text())["curve"]
+    for spacing, label, color in CURVES:
+        points = load(experiment="arm", policy="arm_all_fills", spacing=spacing, noise=1.0)
         fills = [100 * p["fill"] for p in points]
         intervals = [wilson_interval(p["successes"], p["throws"]) for p in points]
         low, high = 100 * np.array(intervals).T

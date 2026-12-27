@@ -4,7 +4,6 @@ uv run python scripts/replay.py --fill 0.3 --water slices
 """
 
 import argparse
-import json
 from pathlib import Path
 
 import gymnasium as gym
@@ -13,6 +12,7 @@ import numpy as np
 
 import bottle_flip_gym  # noqa: F401  (registers the environments)
 from bottle_flip_gym.envs.launch import FILLS, encode_throw
+from bottle_flip_gym.results import load
 from bottle_flip_gym.simulator import Throw
 
 GREEN, RED = (0, 138, 23), (236, 70, 71)
@@ -22,22 +22,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--fill", type=float, default=0.3)
     parser.add_argument("--water", choices=["slices", "ice", "particles"], default="slices")
-    parser.add_argument("--results", type=Path, default=Path("results/launch_slices.json"))
+    parser.add_argument("--noise", type=float, default=1.0)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
 
-    data = json.loads(args.results.read_text())
-    points = [p for p in data["curve"] if p["water"] == args.water]
+    points = load(experiment="launch", water=args.water, noise=args.noise)
     if not points:
-        raise SystemExit(f"No {args.water} results in {args.results}")
+        raise SystemExit(f"No {args.water} results at noise level {args.noise:g}")
     point = min(points, key=lambda p: abs(p["fill"] - args.fill))
     action = {
         "fill": int(np.abs(FILLS - point["fill"]).argmin()),
-        "throw": encode_throw(Throw(**point["throw"])),
+        "throw": encode_throw(Throw(**point["details"]["throw"])),
     }
     env = gym.make(
-        "BottleLaunch-v0", water=args.water, noise=data["noise"], render_mode="rgb_array_list"
+        "BottleLaunch-v0", water=args.water, noise=args.noise, render_mode="rgb_array_list"
     )
 
     clips, landed = [], []

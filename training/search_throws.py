@@ -28,6 +28,7 @@ import numpy as np
 
 from bottle_flip_gym.bottle import Bottle
 from bottle_flip_gym.envs.launch import FILLS, decode_throw, encode_throw
+from bottle_flip_gym.results import load
 from bottle_flip_gym.simulator import Throw, simulate
 from bottle_flip_gym.task import FULL_TURN, add_noise, is_success, vary_contact
 
@@ -170,9 +171,11 @@ def parser():
     parser.add_argument("--fills", type=int, nargs="*", help="indices into FILLS; default all")
     parser.add_argument("--search-spacing", type=float, default=0.007)
     parser.add_argument("--spacing", type=float, default=0.005)
-    parser.add_argument("--start-from", type=Path, default=Path("results/launch_slices.json"))
+    parser.add_argument(
+        "--start-from", default="launch_slices", help="a run in results/results.json"
+    )
     parser.add_argument("--log", type=Path, help="default outputs/search_<water>.jsonl")
-    parser.add_argument("--output", type=Path, help="default results/launch_<water>_m4.json")
+    parser.add_argument("--output", type=Path, help="default outputs/launch_<water>.json")
     return parser
 
 
@@ -180,10 +183,12 @@ def run_search(args, pool):
     """The whole search and measurement. `pool` needs an `imap_unordered` method."""
     fills = args.fills if args.fills is not None else list(range(len(FILLS)))
     log = args.log or Path(f"outputs/search_{args.water}.jsonl")
-    output = args.output or Path(f"results/launch_{args.water}_m4.json")
+    output = args.output or Path(f"outputs/launch_{args.water}.json")
 
-    known = json.loads(args.start_from.read_text())["curve"]
-    known = [rounded(encode_throw(Throw(**point["throw"]))) for point in known]
+    known = load(experiment="launch", run=args.start_from, history=True)
+    if not known:
+        raise SystemExit(f"No run called {args.start_from} in the results table")
+    known = [rounded(encode_throw(Throw(**point["details"]["throw"]))) for point in known]
     coarse, fine = args.search_spacing, args.spacing
 
     runner = Runner(pool, log, args.water, args.noise)

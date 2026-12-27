@@ -4,7 +4,6 @@ uv run --group train python analysis/launch_curve.py
 """
 
 import argparse
-import json
 import math
 from pathlib import Path
 
@@ -12,6 +11,8 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+from bottle_flip_gym.results import load
 
 SURFACE, INK, MUTED, GRID = "#ffffff", "#191919", "#666666", "#e4e4e4"
 SERIES = {
@@ -44,20 +45,25 @@ def rate(point):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument(
-        "--results", type=Path, nargs="+", default=[Path("results/launch_slices.json")]
-    )
-    parser.add_argument("--output", type=Path, help="default: next to the first results file")
+    parser.add_argument("--water", choices=list(MODEL_NAMES), default="particles")
+    parser.add_argument("--noise", type=float, default=1.0)
+    parser.add_argument("--output", type=Path, help="default outputs/launch_<water>.png")
     args = parser.parse_args()
-    files = [json.loads(path.read_text()) for path in args.results]
-    data = files[0] | {"curve": [point for file in files for point in file["curve"]]}
+    output = args.output or Path(f"outputs/launch_{args.water}.png")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    curves = {
+        water: load(experiment="launch", water=water, noise=args.noise)
+        for water in (args.water, "ice")
+    }
+    if not curves[args.water]:
+        raise SystemExit(f"No {args.water} results at noise level {args.noise:g}")
 
     plt.rcParams.update({"font.family": ["Helvetica Neue", "Arial", "sans-serif"], "font.size": 11})
     fig, ax = plt.subplots(figsize=(8, 4.8), dpi=160, facecolor=SURFACE)
     ax.axvspan(*THEORY, color="#f1f1f1", lw=0, zorder=0)
     top = 0
     for water, (label, color) in SERIES.items():
-        points = [p for p in data["curve"] if p["water"] == water]
+        points = curves.get(water)
         if not points:
             continue
         fills = [100 * p["fill"] for p in points]
@@ -87,14 +93,14 @@ def main():
         for p in points:
             others = "  ".join(
                 f"noise {k}: {100 * v['successes'] / v['throws']:.0f}%"
-                for k, v in p.get("same_throw_other_noise", {}).items()
+                for k, v in p["details"].get("same_throw_other_noise", {}).items()
             )
-            direct = 100 * p["direct_landings"] / max(p["successes"], 1)
+            direct = 100 * p["details"]["direct_landings"] / max(p["successes"], 1)
             print(
                 f"  {100 * p['fill']:3.0f}%  {100 * rate(p):5.1f}%  direct {direct:3.0f}%  {others}"
             )
 
-    for point in data.get("retests", []):
+    for point in load(experiment="launch_retest", water=args.water, noise=args.noise):
         x, y = 100 * point["fill"], 100 * rate(point)
         color = SERIES[point["water"]][1]
         ax.plot(x, y, marker="o", ms=8, mfc=SURFACE, mec=color, mew=2, ls="none", zorder=5)
@@ -125,16 +131,14 @@ def main():
         0.065, 0.95, "Flips landed with the best throw found at each fill", size=14, weight="bold",
         color=INK,
     )  # fmt: skip
-    throws = data["curve"][0]["throws"]
-    model = next(MODEL_NAMES[p["water"]] for p in data["curve"] if p["water"] in MODEL_NAMES)
+    throws = curves[args.water][0]["throws"]
     fig.text(
         0.065, 0.905,
-        f"{model}, {throws} noisy throws per point, noise level {data['noise']:g}. "
+        f"{MODEL_NAMES[args.water]}, {throws} noisy throws per point, noise level {args.noise:g}. "
         "Bands are 95% intervals.",
         color=MUTED,
     )  # fmt: skip
     fig.subplots_adjust(left=0.065, right=0.97, top=0.87, bottom=0.12)
-    output = args.output or args.results[0].with_suffix(".png")
     fig.savefig(output, facecolor=SURFACE)
     print(f"Saved {output}")
 

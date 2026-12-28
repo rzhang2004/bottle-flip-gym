@@ -10,7 +10,7 @@
 - The fill percentage my agent eventually learned lands in an earlier prediction from 2018 by Dekker et al. regarding optimal fill percentages for bottle flipping.
 
 # Methodology
-- PPO (implemented from scratch by Claude lmfao) was used to train an arm to flip a "water bottle" with accurate physics through Genesis.
+- PPO (implemented from scratch by Claude lmfao) was used to train an arm to flip a "water bottle" with accurate physics through MuJoCo.
 - PPO was also used to train the bottle flipping agent to choose a "fill percentage."
 - The agent receives a reward for successfully flipping the water bottle and no reward for failing to flip the water bottle (ex: catastrophic crash landing).
 - In the evaluation environment that produces the results I discuss below, there are random errors added to the robot's throwing mechanisms.
